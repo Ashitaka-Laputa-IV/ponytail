@@ -24,6 +24,10 @@
 </p>
 
 <p align="center">
+  <a href="https://ponytail.dev/stories"><img src="../assets/stories-banner.png" alt="在工作中用上了 Ponytail？讲讲你的故事" width="760"></a>
+</p>
+
+<p align="center">
   <a href="https://trendshift.io/repositories/50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/daily" alt="DietrichGebert/ponytail | Trendshift" width="250" height="55"/></a>
   <a href="https://trendshift.io/repositories/50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/weekly" alt="DietrichGebert/ponytail | Trendshift" width="250" height="55"/></a>
   <a href="https://trendshift.io/repositories/50668?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/monthly?language=JavaScript" alt="DietrichGebert%2Fponytail | Trendshift monthly ranking" width="250" height="55"/></a>
@@ -91,7 +95,7 @@ Ponytail 把他放进你的 AI 智能体里。
 
 图表里没有体现的两点：在盲测对比中，Ponytail 5 的回复以 110 比 67 胜过上一版 Ponytail。另外，在 6 个安全任务上（SQL 注入、路径穿越、伪造 token、限流、格式错误的 CSV 行、缓存），它全部 30 次运行都通过了：代码更少，安全一点不少。方法、逐任务表格和局限性：[benchmarks/results/2026-10-07-agentic.md](../benchmarks/results/2026-10-07-agentic.md)。
 
-**规则从来不是"token 最少"。**规则是：只写任务需要的东西，永远不砍校验、错误处理、安全和无障碍访问。代码最后变小，是因为只留下了必要的部分，而不是被硬压缩出来的。成本和延迟的降低只是副作用。
+**规则从来不是“token 最少”。**规则是：只写任务需要的东西，永远不砍校验、错误处理、安全和无障碍访问。代码最后变小，是因为每一行都非写不可，而不是被硬压出来的。成本和延迟的降低只是副作用。
 
 ## 之前 / 之后
 
@@ -109,7 +113,7 @@ Ponytail 把他放进你的 AI 智能体里。
   <img src="../assets/v5/review-zh-CN.png" width="880" alt="审查，从头重建。基准测试中一条真实的 /ponytail-review 发现：这次改动重命名了一个字段，结果一个没被改动的文件 src/routes/feed.js 现在会崩溃。必须修复：Atom feed 现在每次请求都会崩溃，并写明这是什么、问题在哪、怎么修、不修会怎样。预先埋入的问题 100% 被找到，无 skill 时 87%。diff 之外的问题 100% 被找到，无 skill 时 78%。">
 </p>
 
-`/ponytail-review` 以前只找可以删掉的代码。现在它像出了故障会被叫醒的资深开发者那样审查：它会读你的改动涉及的代码，而不只是 diff，并检查 bug、安全、真实负载、缺失的测试、速度，以及可以删掉的东西。每条发现都写清这段代码做什么、哪里出错、怎么修、不修会怎样。
+`/ponytail-review` 以前只找可以删掉的代码。现在它像一位系统一出故障就会被叫去处理的资深开发者那样审查：它会读你的改动涉及的代码，而不只是 diff，并检查 bug、安全、真实负载、缺失的测试、速度，以及可以删掉的东西。每条发现都写清这段代码做什么、哪里出错、怎么修、不修会怎样。
 
 ## 审计，从头重建
 
@@ -133,13 +137,17 @@ Ponytail 把他放进你的 AI 智能体里。
   <img src="../assets/band/band.png" width="880" alt="Claude Code 提示框上方的 ponytail 信息栏。详细模式：成本 $23.80，上一轮 $1.14，每轮平均 $0.72；token 56.7M，输出 168k，33 轮；智能体时间 52m 14s；复用 71%（复用 5 个，新写 2 个）；最后一次改动后测试通过。紧凑模式把同样的内容显示在一行里。">
 </p>
 
-在 Claude Code 中，ponytail 现在会在提示框上方显示一条信息栏：当前任务花了多少钱、用了多少 token 和智能体时间、有多少次复用了已有代码而不是写新代码，以及最后一次改动后测试是否通过。它的按钮可以切换级别、运行 `/ponytail-review` 或 `/ponytail-audit`、把任务复制为 Markdown，还能把信息栏折叠成一行。不想要它？`/ponytail band` 可以隐藏它，同一个命令会让它重新显示。需要 Claude Code 2.1.290 或更高版本，在终端或桌面应用中显示。在 VS Code 聊天面板、云端会话和 `claude -p` 中不会显示。
+在 Claude Code 中，ponytail 现在会在提示框上方显示一条信息栏：当前任务花了多少钱、用了多少 token 和智能体时间、有多少次复用了已有代码而不是写新代码，以及最后一次改动后测试是否通过。它的按钮可以切换级别、运行 `/ponytail-review` 或 `/ponytail-audit`、把任务复制成 Markdown，也能把信息栏折叠成一行。不想要它？`/ponytail band` 会隐藏它，同一个命令再让它回来。需要 Claude Code 2.1.290 或更高版本，支持终端和桌面应用。在 VS Code 聊天面板、云端会话和 `claude -p` 中不会显示。
 
 <p align="center">
   <img src="../assets/band/board.png" width="880" alt="ponytail 看板，一个本地页面：最近 30 天 61 个会话，智能体时间 20h 13m，$285.30，token 492.5M；各项目的智能体时间变化；最近的会话及其测试结果；活跃天数和连续天数。">
 </p>
 
-**Board** 会打开一个本地页面，汇总你所有项目的任务：随时间变化的成本、智能体时间和 token，每个会话及其测试结果，以及你工作过的日子。默认情况下，所有数据都留在你的电脑上，位于 `~/.config/ponytail/band/`。`/ponytail band import` 会把你以前的 Claude Code 会话连同成本、智能体时间和 token 一起加入看板。
+**Board** 会打开一个本地看板。在侧边栏展开一个项目，再展开一个会话，就能看到它的侧聊、子智能体和关联的基准测试序列。选中一个名字即可查看它的数字和图表。旧存档如果无法说明某个子智能体的用量，看板会把那部分标为“来自子智能体日志”。这些明细不会改动已保存的会话总计，即使恢复会话也一样。子智能体没有单独账单。一次项目移动留下多份快照时，看板取轮次最多的那份，轮次相同时取 token 最多的那份。
+
+Ponytail 用第一轮对话的来源和 Claude Desktop 的会话链接来识别聊天。有记录的基准测试序列和独立自动化运行各自归入单独的区块。信息不足的会话留在 **Unassigned**（未分配）下。**All activity**（全部活动）包含所有已记录的会话。看板在 `~/.config/ponytail/band/` 的 CSV 旁边维护一份本地索引。`/ponytail band import` 可以导入过去的 Claude Code 会话。
+
+本地看板为新条目使用完整会话 ID。开启本地记录后，恢复旧条目时会用它的八字符前缀和开始时间进行匹配，并先以完整 ID 认领该条目，再恢复总计数据。在导入历史记录时，旧前缀仍可能遮住另一个前缀相同的会话。旧版插件能显示完整 ID 的条目，但恢复它们仍需要旧的键。
 
 ## 工作原理
 
@@ -156,6 +164,8 @@ Ponytail 把他放进你的 AI 智能体里。
 ## 提示词
 
 Ponytail 就是一段提示词：[`skills/ponytail/SKILL.md`](../skills/ponytail/SKILL.md)。给读取规则文件的智能体用的精简版是 [`AGENTS.md`](../AGENTS.md)。仓库里的其他东西都只是为了把这段提示词装进不同的智能体。
+
+中文译本收录在 [`zh-CN/`](zh-CN/) 下：精简规则见 [`zh-CN/AGENTS.md`](zh-CN/AGENTS.md)，全部七个 skill 的完整译文见 [`zh-CN/skills/`](zh-CN/skills/)。
 
 ## 安装
 
@@ -193,9 +203,9 @@ codex plugin add ponytail@ponytail
 | `/ponytail [lite \| full \| ultra \| off]` | 设置强度或关闭。不带参数时：如果已关闭，就以默认级别打开；否则显示当前级别。 |
 | `/ponytail band [on \| off]` | 仅限 Claude Code：隐藏或显示提示框上方的信息栏。不带参数时切换。级别不变。 |
 | `/ponytail band import` | 仅限 Claude Code：把以前的会话连同成本、智能体时间和 token 加入看板。 |
-| `/ponytail-review` | 像出了故障会被叫醒的资深开发者那样审查当前 diff：bug、安全、真实负载、没有测试的高风险代码、慢的地方，以及可以删掉的东西。每条发现都写清这段代码做什么、哪里出错、怎么修、不修会怎样。用普通的话指定目标来缩小或扩大范围：`uncommitted`、`staged`、`branch`，或一个 PR 链接。 |
+| `/ponytail-review` | 像一位系统一出故障就会被叫去处理的资深开发者那样审查当前 diff：bug、安全、真实负载、没有测试的高风险代码、慢的地方，以及可以删掉的东西。每条发现都写清这段代码做什么、哪里出错、怎么修、不修会怎样。用普通的话指定目标来缩小或扩大范围：`uncommitted`、`staged`、`branch`，或一个 PR 链接。 |
 | `/ponytail-audit` | 对整个仓库做同样的检查，最重要的排在前面。 |
-| `/ponytail-debt` | 把你推迟处理的 `shortcut:` 捷径收集成一份清单，免得"以后再说"变成"永远不做"。 |
+| `/ponytail-debt` | 把你推迟处理的 `shortcut:` 捷径收集成一份清单，免得“以后再说”变成“永远不做”。 |
 | `/ponytail-gain` | 以计分板形式显示基准测试测得的效果（更少代码、更低成本、更快速度）。 |
 | `/ponytail-task-to-pr` | 把一个任务（工单、issue 或一段文字）做成 GitHub PR，再一轮轮审查：每轮由新的审查者留下行内评论，逐条修复、回复并解决，直到某一轮没有发现。从不合并。只在你调用时运行。 |
 | `/ponytail-help` | 上述命令的速查表。 |
@@ -216,7 +226,7 @@ codex plugin add ponytail@ponytail
 **它能扩展吗？**
 你从没写过的代码可以无限扩展。零 bug，零 CVE，开天辟地以来 100% 在线。
 
-**为什么叫 "ponytail"？**
+**为什么叫 “ponytail”？**
 你心里很清楚为什么。
 
 ## 赞助商
